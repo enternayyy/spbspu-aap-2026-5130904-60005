@@ -6,7 +6,6 @@
 #include "../common/shapes/rectangle.hpp"
 #include "../common/shapes/triangle.hpp"
 #include "../common/shapes/polygon.hpp"
-#include "../common/shapes/scaling.hpp"
 
 namespace novikov
 {
@@ -19,7 +18,15 @@ void novikov::scaleShapes(Shape* const* shapes, std::size_t count, const point_t
 {
   for (std::size_t i = 0; i < count; ++i)
   {
-    scaleAroundPoint(*shapes[i], pivot, coefficient);
+    const point_t before = shapes[i]->getFrameRect().pos;
+    shapes[i]->move(pivot);
+    const point_t after = shapes[i]->getFrameRect().pos;
+
+    const double dx = (after.x - before.x) * coefficient;
+    const double dy = (after.y - before.y) * coefficient;
+
+    shapes[i]->scale(coefficient);
+    shapes[i]->move(-dx, -dy);
   }
 }
 

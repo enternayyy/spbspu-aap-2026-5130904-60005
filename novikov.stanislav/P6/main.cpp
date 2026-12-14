@@ -6,12 +6,25 @@
 #include "../common/shapes/composite-shape.hpp"
 #include "../common/shapes/polygon.hpp"
 #include "../common/shapes/rectangle.hpp"
-#include "../common/shapes/scaling.hpp"
 #include "../common/shapes/triangle.hpp"
 
 namespace novikov
 {
+  void scaleShape(Shape& shape, const point_t& pivot, double coefficient);
   void printShapes(const CompositeShape& composite);
+}
+
+void novikov::scaleShape(Shape& shape, const point_t& pivot, double coefficient)
+{
+  const point_t before = shape.getFrameRect().pos;
+  shape.move(pivot);
+  const point_t after = shape.getFrameRect().pos;
+
+  const double dx = (after.x - before.x) * coefficient;
+  const double dy = (after.y - before.y) * coefficient;
+
+  shape.scale(coefficient);
+  shape.move(-dx, -dy);
 }
 
 void novikov::printShapes(const CompositeShape& composite)
@@ -76,7 +89,7 @@ int main()
 
   try
   {
-    novikov::scaleAroundPoint(composite, pivot, coefficient);
+    novikov::scaleShape(composite, pivot, coefficient);
     std::cout << "\nAfter scaling:\n";
     novikov::printShapes(composite);
   }
